@@ -55,6 +55,12 @@ pub enum CliCommand {
         project_dir: Option<PathBuf>,
     },
 
+    /// Run a scene from the Godot project in its associated engine.
+    Run {
+        /// Path to a scene file to run. If none specified, runs the main scene by default.
+        scene: Option<PathBuf>,
+    },
+
     /// Show or remove files from fyg's cache. Shows downloaded engine versions by default.
     Cache {
         #[command(subcommand)]

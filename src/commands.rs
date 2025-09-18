@@ -16,6 +16,7 @@ mod edit;
 mod install;
 mod launch;
 mod list;
+mod run;
 mod uninstall;
 
 pub fn get_binary_name(full_version: &str) -> String {
@@ -72,6 +73,10 @@ pub async fn run_command(command: &Option<CliCommand>) -> Result<()> {
             let project_dir = project_dir.as_ref()
                 .unwrap_or(&default_dir);
             edit::cmd(project_dir)
+        }
+        CliCommand::Run { scene } => {
+            let current_dir = env::current_dir()?;
+            run::cmd(scene.as_deref(), current_dir.as_ref())
         }
         CliCommand::Cache { cache_command } => cache::cmd(cache_command),
     }
