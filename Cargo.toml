@@ -19,15 +19,15 @@ anyhow = "1"
 clap = { version = "4", features = ["cargo", "derive"] }
 # Removed for now, though we might use it in the future for config files.
 #confy = "0.5"
-directories = "5"
+directories = "6"
 futures = "0.3"
 humansize = "2"
 owo-colors = "4"
 reqwest = "0.12"
 serde = { version = "1.0", features = ["derive"] }
 tokio = { version = "1", features = ["full"] }
-toml = "0.8"
-zip = { version = "2", default-features = false, features = ["deflate", "time"] }
+toml = "0.9"
+zip = { version = "5", default-features = false, features = ["deflate", "time"] }
 
 [dependencies.octocrab]
 version = "0.41"
