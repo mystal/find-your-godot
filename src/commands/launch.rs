@@ -5,14 +5,14 @@ use anyhow::{bail, Result};
 use crate::{
     commands::get_binary_name,
     dirs::FygDirs,
-    version::get_full_version,
+    version::GodotVersion,
 };
 
-pub fn cmd(version: &str) -> Result<()> {
+pub fn cmd(version: &GodotVersion) -> Result<()> {
     let fyg_dirs = FygDirs::get();
 
     // Try to launch the specified version.
-    let full_version = get_full_version(version);
+    let full_version = version.get_full_version();
     let bin_name = get_binary_name(&full_version);
     let bin_path = fyg_dirs.engines_data()
         .join(&full_version)

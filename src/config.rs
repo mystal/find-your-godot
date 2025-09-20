@@ -4,6 +4,8 @@ use std::path::{Path, PathBuf};
 use anyhow::{bail, Result, Context};
 use serde::Deserialize;
 
+use crate::version::GodotVersion;
+
 static PROJECT_FYG_CONFIGS: &[&str] = &[
     "fyg.toml",
     "godot_version.toml",
@@ -11,7 +13,7 @@ static PROJECT_FYG_CONFIGS: &[&str] = &[
 
 #[derive(Debug, Deserialize)]
 pub struct ProjectFygConfig {
-    pub version: String,
+    pub version: GodotVersion,
     pub root: Option<PathBuf>,
 }
 

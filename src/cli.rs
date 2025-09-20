@@ -3,6 +3,8 @@ use std::sync::LazyLock;
 
 use clap::{Parser, Subcommand};
 
+use crate::version::GodotVersion;
+
 static VERSION: LazyLock<String> = LazyLock::new(||
     format!("{} ({})", clap::crate_version!(), env!("VERGEN_GIT_SHA"))
 );
@@ -26,7 +28,7 @@ pub enum CliCommand {
     /// Install the given Godot engine version.
     Install {
         /// Which version to install. e.g. "3.5.1"
-        version: String,
+        version: GodotVersion,
 
         // Install the Mono version with C# support.
         // #[arg(long)]
@@ -40,13 +42,13 @@ pub enum CliCommand {
     /// Uninstall the given Godot engine version.
     Uninstall {
         /// Which version to uninstall. e.g. "3.5.1"
-        version: String,
+        version: GodotVersion,
     },
 
     /// Launch the given Godot engine version.
     Launch {
         /// Which version to launch. e.g. "3.5.1"
-        version: String,
+        version: GodotVersion,
     },
 
     /// Edit a Godot project with its associated Godot engine.
@@ -80,6 +82,6 @@ pub enum CacheCommand {
         all: bool,
 
         /// Which downloaded engine versions to remove. e.g. "3.5.1 4.0.3"
-        versions: Vec<String>,
+        versions: Vec<GodotVersion>,
     },
 }

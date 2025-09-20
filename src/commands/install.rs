@@ -8,13 +8,13 @@ use anyhow::{bail, Result};
 use crate::{
     commands::{get_binary_name, uninstall},
     dirs::FygDirs,
-    version::get_full_version,
+    version::GodotVersion,
 };
 
-pub async fn cmd(version: &str, force: bool) -> Result<()> {
+pub async fn cmd(version: &GodotVersion, force: bool) -> Result<()> {
     let fyg_dirs = FygDirs::get();
 
-    let full_version = get_full_version(version);
+    let full_version = version.get_full_version();
     let bin_name = get_binary_name(&full_version);
     let bin_path = fyg_dirs.engines_data()
         .join(&full_version)

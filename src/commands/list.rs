@@ -7,12 +7,12 @@ use owo_colors::OwoColorize;
 use crate::{
     commands::get_binary_name,
     dirs::FygDirs,
-    version::get_full_version,
+    version::GodotVersion,
 };
 
 #[must_use]
-fn is_installed(version: &str, fyg_dirs: &FygDirs) -> bool {
-    let full_version = get_full_version(version);
+fn is_installed(version: &GodotVersion, fyg_dirs: &FygDirs) -> bool {
+    let full_version = version.get_full_version();
     let bin_name = get_binary_name(&full_version);
     let bin_path = fyg_dirs.engines_data()
         .join(&full_version)
@@ -67,17 +67,18 @@ pub async fn cmd(available: bool) -> Result<()> {
     // TODO: Filter out/mark ones that don't support this platform.
     // TODO: Add option for ones with mono versions.
     // TODO: Sort by version number.
+    let mut versions = vec![];
     loop {
         // List versions on this page.
         for release in &page.items {
-            let release_version = release.tag_name.strip_suffix("-stable")
-                .unwrap_or(&release.tag_name);
-            if is_installed(release_version, &fyg_dirs) {
-                let installed = format!("{} (installed)", release_version);
-                println!("{}", installed.bold());
-            } else {
-                println!("{}", release_version);
-            }
+            let release_version = match release.tag_name.parse() {
+                Ok(v) => v,
+                Err(e) => {
+                    eprintln!("{}", e);
+                    continue;
+                }
+            };
+            versions.push(release_version);
         }
 
         // Try to get the next page, if any.
@@ -87,6 +88,16 @@ pub async fn cmd(available: bool) -> Result<()> {
         {
             Some(next_page) => next_page,
             None => break,
+        }
+    }
+
+    versions.sort();
+    for version in versions {
+        if is_installed(&version, &fyg_dirs) {
+            let installed = format!("{} (installed)", version);
+            println!("{}", installed.bold());
+        } else {
+            println!("{}", version);
         }
     }
 

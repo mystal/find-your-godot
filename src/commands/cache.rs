@@ -63,9 +63,9 @@ pub fn cmd(cache_command: &Option<CacheCommand>) -> Result<()> {
             }
 
             for version in versions {
-                let version = version.trim();
+                let full_version = version.get_full_version();
                 let version_path = fyg_dirs.engines_cache()
-                    .join(format!("{}-stable", version));
+                    .join(full_version);
                 if version_path.is_dir() {
                     println!("Removing {}", version_path.display());
                     fs::remove_dir_all(version_path)?;

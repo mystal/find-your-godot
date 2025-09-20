@@ -8,7 +8,7 @@ use anyhow::{anyhow, Context, Result};
 use crate::{
     cli::CliCommand,
     platform::{PLATFORM, Platform},
-    version::get_full_version,
+    version::GodotVersion,
 };
 
 mod cache;
@@ -45,8 +45,8 @@ pub fn get_binary_name(full_version: &str) -> String {
 }
 
 #[must_use]
-fn uninstall(engines_data_dir: &Path, version: &str) -> Result<()> {
-    let full_version = get_full_version(version);
+fn uninstall(engines_data_dir: &Path, version: &GodotVersion) -> Result<()> {
+    let full_version = version.get_full_version();
     let engine_path = engines_data_dir
         .join(&full_version);
     if engine_path.is_dir() {

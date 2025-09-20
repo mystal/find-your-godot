@@ -9,7 +9,6 @@ use crate::{
     commands::get_binary_name,
     config::ProjectFygConfig,
     dirs::FygDirs,
-    version::get_full_version,
 };
 
 static PROJECT_GODOT_NAME: &str = "project.godot";
@@ -35,7 +34,7 @@ pub fn cmd(scene: Option<&Path>, project_fyg_dir: &Path) -> Result<()> {
     let fyg_dirs = FygDirs::get();
 
     // Check that the project's Godot version is installed.
-    let full_version = get_full_version(&project_config.version);
+    let full_version = project_config.version.get_full_version();
     let bin_name = get_binary_name(&full_version);
     let bin_path = fyg_dirs.engines_data()
         .join(&full_version)
